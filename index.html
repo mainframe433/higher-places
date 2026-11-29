@@ -1322,6 +1322,43 @@ html.m2 #c9pick .chip.on{background:var(--accent);border-color:var(--accent);col
 /* circle spots on the map get a thicker ring in the accent color */
 html.m2 .mkc .bubble,html.m2 body.on-map .mkc .bubble{box-shadow:0 0 0 3px var(--accent),0 8px 16px -6px rgba(0,0,0,.55)}
 html.m2 .c9post .hd .ini.c9you{background:var(--accent);color:var(--accent-ink)}
+
+/* ======================= map card photo mosaic ======================= */
+html.m2 .m4head{grid-template-columns:1fr auto}
+html.m2 .m10mos{display:grid;grid-template-columns:1fr;gap:4px;height:152px;margin:0 0 12px;border-radius:22px;overflow:hidden;background:var(--surface-2)}
+html.m2 .m10mos.m10split{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+html.m2 .m10side{display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0}
+html.m2 .m10side>*{flex:1 1 0;min-height:0}
+html.m2 .m10c{position:relative;display:block;width:100%;height:100%;min-width:0;padding:0;border:0;background:var(--surface-2);overflow:hidden;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+html.m2 .m10c img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;transition:transform .3s ease}
+html.m2 .m10c:active img{transform:scale(.98)}
+html.m2 .m10more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,17,28,.5);color:#fff;font:800 21px/1 var(--sans);letter-spacing:-.01em}
+html.m2 .m10add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--accent);font:700 13.5px/1 var(--sans);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+html.m2 .m10by{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;max-width:calc(100% - 20px);padding:3px 11px 3px 3px;border-radius:999px;background:rgba(14,17,28,.56);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 12.5px/1 var(--sans)}
+html.m2 .m10by>span{min-width:0;padding-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.m2 .m10av{display:grid;place-items:center;flex:none;width:22px;height:22px;padding-top:1px;border-radius:50%;background:#fff;color:#161A26;font:800 9.5px/1 var(--sans);font-style:normal;letter-spacing:.02em}
+html.m2 :is(.m10c,[data-lbi]):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* a member's note */
+html.m2 .m10tip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:start;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:var(--surface-2)}
+html.m2 .m10tip .m10av{grid-row:span 2;width:30px;height:30px;font-size:11px;background:var(--accent);color:var(--accent-ink)}
+html.m2 .m10tip blockquote{margin:0;font:500 15px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.m2 .m10tip figcaption{font:600 13px/1.3 var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* the big viewer: credit row and thumbnails */
+html.m2 .lb-by{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;text-align:left}
+html.m2 .lb-by:empty{display:none}
+html.m2 .lb-by .m10av{width:34px;height:34px;font-size:12px}
+html.m2 .lb-by>span{min-width:0;display:grid;gap:2px}
+html.m2 .lb-cap .lb-by b{font:700 15px/1.2 var(--sans);color:#fff}
+html.m2 .lb-by :is(small,a){font:500 13px/1.3 var(--sans);color:rgba(255,255,255,.72)}
+html.m2 .lb-thumbs{display:flex;justify-content:safe center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:2px 20px}
+html.m2 .lb-thumbs::-webkit-scrollbar{display:none}
+html.m2 .lb-thumbs:empty{display:none}
+html.m2 .lb-thumbs button{flex:none;width:54px;height:54px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#2a2f3c;opacity:.5;box-shadow:inset 0 0 0 2px transparent;cursor:pointer;transition:opacity .2s}
+html.m2 .lb-thumbs button.on{opacity:1;box-shadow:0 0 0 2px #fff}
+html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){html.m2 .m10c img,html.m2 .lb-thumbs button{transition:none}}
 </style>
 </head>
 <body>
@@ -1545,7 +1582,7 @@ html.m2 .c9post .hd .ini.c9you{background:var(--accent);color:var(--accent-ink)}
   <div class="lb-stage" id="lbstage"><img id="lbimg" alt=""></div>
   <button class="lb-nav prev" id="lbprev" type="button" aria-label="Previous photo"><svg width="20" height="20"><use href="#i-back"/></svg></button>
   <button class="lb-nav next" id="lbnext" type="button" aria-label="Next photo"><svg width="20" height="20"><use href="#i-arrow"/></svg></button>
-  <div class="lb-cap"><b id="lbname"></b><span id="lbmeta"></span></div>
+  <div class="lb-cap"><b id="lbname"></b><span id="lbmeta"></span><div class="lb-by" id="lbby"></div><div class="lb-thumbs" id="lbthumbs" aria-label="All photos"></div></div>
 </div>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Higher Places" hidden>
   <button class="iskip" id="iskip" type="button">Skip</button>
@@ -2392,12 +2429,11 @@ $('#no21').onclick=()=>$('#nomsg').textContent='Come back when you’re 21. See 
 
 /* ================= photo viewer ================= */
 let lb={id:null,i:0,list:[]};
-function photoList(s){if(isFind(s))return s.photos.map((p,k)=>({src:p.src,by:p.by==='You'?'Your photo':p.by}));
-  return[{src:s.img,by:s.credit?credTxt(s.credit):''}]}
+function photoList(s){return m10Gal(s)}
 function lbShow(){const s=byId(lb.id),ph=lb.list[lb.i],im=$('#lbimg');im.classList.remove('zoom');im.src=ph.src;im.alt=s.name;
   $('#lbname').textContent=s.name;const n=lb.list.length;
-  $('#lbmeta').innerHTML=[esc(s.area||''),n>1?`${lb.i+1} / ${n}`:'',ph.by&&s.credit&&!isFind(s)?`<a href="${s.credit.page}" target="_blank" rel="noopener">${esc(ph.by)}</a>`:esc(ph.by||'')].filter(Boolean).join(', ');
-  $('#lbprev').hidden=$('#lbnext').hidden=n<2}
+  $('#lbmeta').textContent=[s.area?s.area.split(',')[0]:'',n>1?`${lb.i+1} / ${n}`:''].filter(Boolean).join(' \u00b7 ');
+  $('#lbprev').hidden=$('#lbnext').hidden=n<2;m10Lb()}
 function openLight(id,i=0){const s=byId(id);if(!s)return;lb={id,i,list:photoList(s)};$('#lbox').hidden=false;lbShow();$('#lbx').focus()}
 function closeLight(){$('#lbox').hidden=true}
 const lbStep=d=>{if(lb.list.length<2)return;lb.i=(lb.i+d+lb.list.length)%lb.list.length;lbShow()};
@@ -2597,15 +2633,14 @@ function m4Card(id){const s=byId(id),k=kindOf(s),find=isFind(s),facts=[];
   if(!find)facts.push(`<li class="${s._n?'cu':'mute'}">${m2ico('cam',18)}<span>${s._n?`<b>${s._n}</b> spot${s._n===1?'':'s'}`:'No spots yet'}</span></li>`);
   const d=s.desc||'';
   return `<article class="m2card" data-card="${id}" aria-labelledby="m2t-${id}">
+    ${m10Mosaic(s)}
     <header class="m4head">
-      <button type="button" class="m2photo" data-act="zoomimg" data-id="${id}" aria-label="View bigger photo of ${esc(s.name)}"><img src="${s.img}" alt="" draggable="false" loading="lazy"></button>
       <div class="m4ttl"><h2 id="m2t-${id}">${esc(s.name)}</h2><p class="m2where">${find?'<span class="m2kind">Spot</span>':k?`<span class="m2kind">${M2ONE[k]}</span>`:''}${s.area?`<span>${esc(s.area.split(',')[0])}</span>`:''}</p></div>
       <button type="button" class="m2x" data-act="closesheet" aria-label="Close">${m2ico('x',18)}</button>
     </header>
     <div class="m4panel">
-      ${d?`<p class="m4desc">${esc(d)}</p>`:''}
+      ${(()=>{const tip=m10Tip(s);return tip||(d&&!find?`<p class="m4desc">${esc(d)}</p>`:'')})()}
       <ul class="m2facts">${facts.join('')}</ul>
-      ${s.credit?`<a class="m2cred" href="${s.credit.page}" target="_blank" rel="noopener">${esc(credTxt(s.credit))}</a>`:''}
     </div>
     <div class="m2rec" data-for="${id}">${m2Rec(s)}</div>
     <div class="m2acts"><button type="button" class="m2btn pri" data-spot="${id}">Open ${noun(s)}</button><a class="m2btn m4dir" href="${m2Dir(s)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">${m2ico('dir',20)}</a></div>
@@ -3020,6 +3055,44 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)c9Load()})
     history=[];go('circle',{push:false});c9Open('join',code)},400)})();
 setTimeout(()=>c9Load(true),0);
 window.c9Load=c9Load;
+
+/* ======================= photos on the map card: a mosaic + gallery, inspired by komoot ======================= */
+const m10Ini=n=>(n||'?').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
+const m10Ago=t=>!t?'':typeof c9Ago==='function'?c9Ago(t):'';
+/* every photo for a place or spot: the place's own photo first, then photos from spots people dropped there */
+function m10Gal(s){if(!s)return[];
+  const fromFind=(f,withName)=>(f.photos||[]).map(p=>({src:p.src,by:p.by==='You'||f.mine&&!p.by?'You':p.by||f.by||'Member',sub:[withName?f.name:'',m10Ago(p.at)].filter(Boolean).join(' · '),spot:f.id}));
+  if(isFind(s))return fromFind(s,false).filter(p=>p.src);
+  const c=s.credit,own=[{src:s.img,by:c?c.by:'',sub:c?(c.src?c.src+' · '+c.lic:'Unsplash'):'',page:c&&c.page}];
+  const finds=findsOf(s.id).filter(visible);
+  return own.concat(...finds.map(f=>fromFind(f,true))).filter(p=>p.src)}
+function m10Mosaic(s){const g=m10Gal(s),n=g.length,id=s.id;if(!n)return'';
+  const near=s.dist!=null&&s.dist<.5;
+  const cell=(i,cls,extra)=>`<button type="button" class="m10c${cls?' '+cls:''}" data-act="zoomimg" data-id="${id}" data-i="${i}" aria-label="${n>1?`Photo ${i+1} of ${n}`:'Photo'} of ${esc(s.name)}"><img src="${g[i].src}" alt="" draggable="false" loading="lazy">${extra||''}</button>`;
+  const add=`<button type="button" class="m10c m10add" data-act="m10add">${m2ico('cam',22)}<span>Add yours</span></button>`;
+  const chip=g[0].by?`<span class="m10by"><i class="m10av">${esc(m10Ini(g[0].by))}</i><span>${esc(g[0].by)}</span></span>`:'';
+  let side='';
+  if(n>=3)side=cell(1)+cell(2,'',n>3?`<span class="m10more">+${n-3}</span>`:'');
+  else if(n===2)side=cell(1)+(near?add:'');
+  else if(near)side=add;
+  return `<div class="m10mos${side?' m10split':''}">${cell(0,'m10big',chip)}${side?`<div class="m10side">${side}</div>`:''}</div>`}
+/* a member's note, shown like a tip */
+function m10Tip(s){let f=null;
+  if(isFind(s))f=s.desc?s:null;
+  else f=findsOf(s.id).filter(visible).filter(x=>x.desc).sort((a,b)=>(b.created||0)-(a.created||0))[0]||null;
+  if(!f)return'';const by=f.mine?'You':f.by||'Member';
+  return `<figure class="m10tip"><i class="m10av">${esc(m10Ini(f.mine&&typeof C9!=='undefined'&&C9.myName?C9.myName:by))}</i><blockquote>“${esc(f.desc)}”</blockquote><figcaption>Tip by ${esc(by)}${isFind(s)?'':` · ${esc(f.name)}`}</figcaption></figure>`}
+/* the big viewer: who took it, and thumbnails to jump around */
+function m10Lb(){const s=byId(lb.id),ph=lb.list[lb.i],n=lb.list.length;if(!s||!ph)return;
+  if(ph.spot&&ph.spot!==lb.id){const f=byId(ph.spot);if(f)$('#lbname').textContent=f.name}
+  $('#lbby').innerHTML=ph.by?`<i class="m10av">${esc(m10Ini(ph.by))}</i><span><b>${esc(ph.by)}</b>${ph.sub?ph.page?`<a href="${ph.page}" target="_blank" rel="noopener">${esc(ph.sub)}</a>`:`<small>${esc(ph.sub)}</small>`:''}</span>`:'';
+  const th=$('#lbthumbs');
+  if(n<2){th.innerHTML='';return}
+  if(th.dataset.for!==lb.id+':'+n){th.dataset.for=lb.id+':'+n;th.innerHTML=lb.list.map((p,i)=>`<button type="button" data-lbi="${i}" aria-label="Photo ${i+1}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('')}
+  th.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===lb.i);b.setAttribute('aria-current',i===lb.i?'true':'false')});
+  const on=th.children[lb.i];if(on)th.scrollTo({left:on.offsetLeft-(th.clientWidth-on.offsetWidth)/2,behavior:'smooth'})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lbi]');if(t){lb.i=+t.dataset.lbi;lbShow();return}
+  if(e.target.closest('[data-act=m10add]')){closeSheet();setTimeout(()=>$('#centerbtn').click(),60)}});
 
 window.HP={_m6:()=>({h:m6H,shown:m6Shown,up:m6Up,src:m6Src}),_map:()=>world&&world.map,_lay:()=>m2Layout(),m2:()=>({theme:M2T,cat:m2Cat,sel:m2Sel}),setTheme:m2SetTheme,setCat:m2SetCat,spots,renderSpot,go,openSheet,zoom:f=>world&&world.zoom(f),moveTo:(lat,lng)=>{U.lat=lat;U.lng=lng;[U.x,U.y]=toXY(lat,lng);refreshAll()}};
 document.body.classList.add('on-map');
