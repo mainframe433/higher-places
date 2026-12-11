@@ -1359,6 +1359,110 @@ html.m2 .lb-thumbs button{flex:none;width:54px;height:54px;padding:0;border:0;bo
 html.m2 .lb-thumbs button.on{opacity:1;box-shadow:0 0 0 2px #fff}
 html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){html.m2 .m10c img,html.m2 .lb-thumbs button{transition:none}}
+
+/* ======================= v3 polish: one finished system =======================
+   Ink is a monsoon-night purple-navy, the brand is the ripe-bud purple, and green is reserved
+   for things that are live or glowing: the camera lens, the active tab, your location.      */
+html.m2{--ink:#16132B;--ink-2:#5C5970;--surface-2:#F2F1F7;--page:#F8F7FB;--line:rgba(22,19,43,.09);
+  --glow:#2FD27A;--glow-ink:#0B7A43;--glow-soft:rgba(47,210,122,.16);--accent-2:#8B5CC8}
+html.m2[data-theme=dark]{--glow:#45E592;--glow-ink:#62EBA4;--glow-soft:rgba(69,229,146,.16);--accent-2:#C7A2F2;--page:#0E1320}
+html.m2 body{background:var(--page)}
+html.m2 body .screen:not(.mapscreen){background:var(--page)}
+
+/* bottom bar: a floating pill with a glowing camera lens in the middle, the same on every screen */
+html.m2 body .nav{padding:0 12px calc(8px + env(safe-area-inset-bottom,0px))}
+html.m2 body .nav-in,html.m2 body.on-map .nav-in{height:64px;grid-template-columns:1fr 96px 1fr;align-items:center;border:0;border-radius:24px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 0 0 1px var(--line),0 16px 36px -14px rgba(var(--shadow),.5)}
+html.m2 body .tab,html.m2 body.on-map .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;padding:0;color:var(--ink-2);font:600 12px/1.1 var(--sans)}
+html.m2 body .tab .ic{margin:0;width:25px;height:25px}
+html.m2 body .tab.on,html.m2 body.on-map .tab.on{color:var(--ink);font-weight:800}
+html.m2 body .tab.on::before{content:"";position:absolute;bottom:6px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+html.m2 body .camera{height:auto;margin-top:-34px;align-self:start}
+html.m2 body .camera span,html.m2 body.on-map .camera span{position:relative;width:66px;height:66px;border:0;color:#fff;
+  background:radial-gradient(circle at 50% 30%,#9A66D6,#6B3A9E 58%,#4E2577);
+  box-shadow:0 0 0 4px var(--surface),0 14px 26px -10px rgba(78,37,119,.85)}
+html.m2 body .camera span::before{content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 210deg,var(--glow),#8B5CC8 35%,#C59BF2 55%,var(--glow) 80%,var(--glow));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glow) 70%,transparent));animation:hpLens 1.6s cubic-bezier(.2,.8,.2,1) .4s 1 both}
+html.m2 body .camera .ic-leaf{display:none}
+html.m2 body .camera .ic-cam{display:block;filter:none}
+html.m2 body .camera:active span{transform:scale(.94)}
+@keyframes hpLens{0%{transform:rotate(-140deg) scale(.86);opacity:0}100%{transform:none;opacity:1}}
+
+/* age gate: the desert at dusk, then one clear question */
+html.m2 .gate{display:flex;flex-direction:column;justify-content:flex-end;padding:0;background:#1B1330 var(--gart,none) center 38%/cover no-repeat}
+html.m2 .gate::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,28,.1) 30%,rgba(14,10,28,.55) 62%,rgba(14,10,28,.85));pointer-events:none}
+html.m2 .gate-in{position:relative;width:100%;max-width:480px;margin:0 auto;padding:0 22px calc(26px + env(safe-area-inset-bottom,0px))}
+html.m2 .gate .m2dio{display:none}
+html.m2 .gate .m2gbrand{display:flex;align-items:center;gap:10px;color:#fff;font:800 34px/1 var(--sans);letter-spacing:-.025em}
+html.m2 .gate .m2gbrand svg{width:38px;height:28px;color:var(--glow);filter:drop-shadow(0 0 8px rgba(47,210,122,.65))}
+html.m2 .gate .hpgtag{margin:10px 0 26px;font:500 17px/1.4 var(--sans);color:rgba(255,255,255,.82);max-width:30ch}
+html.m2 .gate .hpgcard{padding:22px 20px 18px;border-radius:28px;background:var(--surface);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+html.m2 .gate h2{margin:0}
+html.m2 .gate .row{margin-top:20px}
+html.m2 .gate .btn:not(.solid){background:var(--surface-2);border-color:transparent;color:var(--ink)}
+
+/* map card: the main action reads as the main action */
+html.m2 .m4track .m2btn.pri{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 20px -12px var(--accent)}
+html.m2 .m4track .m2btn.pri:active{transform:scale(.98)}
+
+/* place page: a taller photo the page rises over, like a postcard */
+html.m2 .dhero{height:clamp(320px,50vh,470px)}
+html.m2 .dhero::after{background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 24%,transparent 70%,rgba(0,0,0,.18))}
+html.m2 .dhero .credit{bottom:40px}
+html.m2 .dbody{position:relative;z-index:1;margin-top:-28px;padding:22px 20px 0;border-radius:28px 28px 0 0;background:var(--page)}
+html.m2 .dbody h2{font-size:31px}
+html.m2 .dbody .m2kind{color:var(--accent)}
+html.m2 .dbody .actions .btn.solid{box-shadow:0 12px 24px -14px var(--accent)}
+html.m2 .dbody .m2h{margin-top:34px;font:800 21px/1.2 var(--sans);letter-spacing:-.012em}
+
+/* screen headers and sections share one rhythm */
+html.m2 body .screen>.bar h2.spaced{font:800 30px/1.1 var(--sans);letter-spacing:-.022em;color:var(--ink)}
+html.m2 #s-circle .sect h3,html.m2 #s-stash .sect h3{font:800 22px/1.2 var(--sans);letter-spacing:-.014em}
+
+/* empty states: a quiet panel that says what goes here and how to start */
+html.m2 .hpempty{display:grid;justify-items:center;gap:10px;margin:8px 16px 0;padding:28px 22px 24px;border-radius:24px;background:var(--surface);box-shadow:0 0 0 1px var(--line);text-align:center}
+html.m2 .hpempty .hpei{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:var(--glow-soft);color:var(--glow-ink)}
+html.m2 .hpempty b{font:800 18px/1.25 var(--sans);color:var(--ink)}
+html.m2 .hpempty p{margin:0;max-width:30ch;font:400 15px/1.5 var(--sans);color:var(--ink-2)}
+html.m2 .hpempty .btn{margin-top:6px;height:46px;padding:0 20px}
+
+/* camera screen: a viewfinder, not a dashed upload box */
+html.m2 #s-drop .photo.cam{position:relative;border:0;border-radius:26px;background:radial-gradient(120% 90% at 50% 20%,#2A2148,#16132B 70%);min-height:300px;overflow:hidden}
+html.m2 #s-drop .photo.cam::before{content:"";position:absolute;inset:16px;pointer-events:none;
+  background:linear-gradient(var(--glow),var(--glow)) top left/26px 3px,linear-gradient(var(--glow),var(--glow)) top left/3px 26px,
+    linear-gradient(var(--glow),var(--glow)) top right/26px 3px,linear-gradient(var(--glow),var(--glow)) top right/3px 26px,
+    linear-gradient(var(--glow),var(--glow)) bottom left/26px 3px,linear-gradient(var(--glow),var(--glow)) bottom left/3px 26px,
+    linear-gradient(var(--glow),var(--glow)) bottom right/26px 3px,linear-gradient(var(--glow),var(--glow)) bottom right/3px 26px;background-repeat:no-repeat;opacity:.9}
+html.m2 #s-drop .photo.cam .camhint{display:grid;justify-items:center;gap:12px;color:#fff;font:700 16px/1.2 var(--sans)}
+html.m2 #s-drop .photo.cam .camhint svg{width:34px;height:34px;padding:17px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+html.m2 #s-drop .photo.cam .camhint small{font:500 14px/1.3 var(--sans);color:rgba(255,255,255,.7)}
+html.m2 #s-drop .photo.cam.has::before,html.m2 #s-drop .photo.cam.has .camhint{display:none}
+
+/* settings: who we are, then the list */
+html.m2 .hpid{display:flex;align-items:center;gap:14px;margin:4px 16px 14px;padding:16px;border-radius:22px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+html.m2 .hpid img{width:52px;height:52px;border-radius:14px}
+html.m2 .hpid b{display:block;font:800 18px/1.2 var(--sans);color:var(--ink)}
+html.m2 .hpid span{display:block;margin-top:3px;font:500 14px/1.3 var(--sans);color:var(--ink-2)}
+html.m2 .setfoot{margin:18px 20px 0;color:var(--ink-2);font:400 13.5px/1.5 var(--sans)}
+html.m2 body .screen:not(.mapscreen){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+html.m2 .empty{background:var(--surface);box-shadow:0 0 0 1px var(--line);border-radius:22px;color:var(--ink-2)}
+
+/* small things that add up */
+html.m2 :is(.btn,.m2btn,.m2chip,.tab,.camera,.ftile,.lcard,.m5row):focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html.m2 body .camera span::before{animation:none}}
+/* every tap target is at least 44 by 44, visibly or through an invisible margin */
+html.m2 .m2chip{min-height:44px}
+html.m2 .m5near .seg button{min-height:44px}
+html.m2 :is(.m5grab,.m2info,.dhero .credit,#s-drop .chip,.more){position:relative}
+html.m2 .m5grab::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+html.m2 .m2info::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+html.m2 .dhero .credit::after,html.m2 #s-drop .chip::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+html.m2 .more{display:inline-flex;align-items:center;min-height:44px}
+html.m2 :is(.dhero .iconbtn,.screen>.bar .iconbtn,.m2x){width:44px;height:44px}
+html.m2 .m2th{min-width:46px;height:44px}
 </style>
 </head>
 <body>
@@ -1455,7 +1559,7 @@ html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
   <section class="screen" id="s-drop" aria-label="Drop a spot">
     <div class="bar"><h2 class="spaced">Drop a spot</h2></div>
     <form class="form" id="dropform" novalidate>
-      <label class="photo cam" for="d-photo" id="photobox"><span class="camhint" aria-label="Take a photo"><svg width="40" height="40"><use href="#i-camera"/></svg></span><input type="file" id="d-photo" accept="image/*" capture="environment"></label>
+      <label class="photo cam" for="d-photo" id="photobox"><span class="camhint"><svg width="40" height="40" aria-hidden="true"><use href="#i-camera"/></svg>Take a photo<small>Your spot drops where you’re standing</small></span><input type="file" id="d-photo" accept="image/*" capture="environment"></label>
       <div class="here" id="droploc"></div>
       <div class="field"><label for="d-name">Spot name</label><input id="d-name" maxlength="40" placeholder="Name your spot"></div>
       <div class="field"><label for="d-desc">Description</label><textarea id="d-desc" maxlength="220" placeholder="What makes it special? Views, vibe, best time to go."></textarea></div>
@@ -1503,13 +1607,14 @@ html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
   <!-- SETTINGS -->
   <section class="screen" id="s-settings" aria-label="Settings">
     <div class="bar"><button class="iconbtn" data-act="back" aria-label="Back"><svg width="16" height="16"><use href="#i-back"/></svg></button><h2 class="spaced">Settings</h2></div>
+    <div class="hpid"><img src="assets/icon-192.png" alt=""><div><b>Higher Places</b><span>Made for Arizona. Adults 21+ only.</span></div></div>
     <div class="setlist">
       <button class="setrow" data-go="profile"><span class="ic"><svg width="18" height="18"><use href="#i-user"/></svg></span>Profile<svg class="chev" width="14" height="14"><use href="#i-arrow"/></svg></button>
       <button class="setrow" data-go="rules"><span class="ic"><svg width="18" height="18"><use href="#i-book"/></svg></span>Community guidelines<svg class="chev" width="14" height="14"><use href="#i-arrow"/></svg></button>
       <button class="setrow" data-act="replayintro"><span class="ic"><svg width="18" height="18"><use href="#i-plane"/></svg></span>Replay intro<svg class="chev" width="14" height="14"><use href="#i-arrow"/></svg></button>
       <button class="setrow out" data-act="logout"><span class="ic"><svg width="18" height="18"><use href="#i-out"/></svg></span>Log out</button>
     </div>
-    <p class="setfoot">Higher Places is a prototype for Arizona. Members 21+ only.</p>
+    <p class="setfoot">Follow local laws, respect closures and leave every place better than you found it.</p>
   </section>
 
   <!-- PROFILE -->
@@ -1570,10 +1675,13 @@ html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
   <div class="gate-in">
     <div class="m2dio" id="m2dio" aria-hidden="true"></div>
     <div class="m2gbrand"><svg width="30" height="22" aria-hidden="true"><use href="#leaf"/></svg><h1 style="margin:0;font:inherit">Higher Places</h1></div>
+    <p class="hpgtag">Arizona’s best views, and the spots your circle shares.</p>
+    <div class="hpgcard">
     <h2>Are you 21 or older?</h2>
-    <p>Higher Places is a members-only community for adults. Confirm your age to enter.</p>
-    <div class="row"><button class="btn solid" id="yes21">I'm 21 or older</button><button class="btn" id="no21">Not yet</button></div>
+    <p>Higher Places is for adults 21 and over. Confirm your age to continue.</p>
+    <div class="row"><button class="btn solid" id="yes21">I’m 21 or older</button><button class="btn" id="no21">I’m under 21</button></div>
     <div class="no" id="nomsg" role="alert"></div>
+    </div>
   </div>
 </div>
 
@@ -1600,7 +1708,7 @@ html.m2 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
           <span class="ipin p4 pp" style="left:84%;top:62%"><svg viewBox="0 0 30 40"><path d="M15 1.5C7.5 1.5 2 7 2 14.2c0 9.3 13 24.3 13 24.3s13-15 13-24.3C28 7 22.5 1.5 15 1.5Z"/><svg x="6" y="6" width="18" height="14"><use href="#leaf"/></svg></svg></span>
         </div>
         <h2>Find your place</h2>
-        <p>Places are Arizona’s landmarks: mountains, overlooks, lakes and red rocks. They’re your starting point.</p>
+        <p>75 Arizona places to start from: peaks, trails, lakes, swimming holes and red rock overlooks.</p>
       </section>
       <section class="islide" role="group" aria-roledescription="slide" aria-label="Step 2 of 3">
         <div class="ivis v2" aria-hidden="true">
@@ -1939,7 +2047,8 @@ const LM_OF={camel:'mountain',piestewa:'mountain',northmtn:'mountain',pinnacle:'
  mather:'canyon',horseshoe:'canyon',sabino:'canyon',desertview:'canyon',
  townlake:'water',encanto:'water',fountain:'water',saguarolake:'water',canyonlake:'water',pleasant:'water',powell:'water',watson:'water',havasu:'water',sliderock:'water',christopher:'water',
  lockett:'forest',golden:'forest',
- gateway:'desert',spurcross:'desert',hance:'desert'};
+ gateway:'desert',spurcross:'desert',hance:'desert',
+ bartlett:'water',apachelake:'water',roosevelt:'water',goldwater:'water',lynx:'water',woodscanyon:'water',lakemary:'water',biglake:'water',patagonia:'water',alamo:'water',cattail:'water',buckskin:'water',deadhorse:'water',fossil:'water',havasufalls:'water',tonto:'water',grasshopper:'water',redrockcrossing:'water',bellcrack:'water',humphreys:'mountain',kendrick:'mountain',elden:'mountain',soldierpass:'mountain',courthouse:'mountain',weavers:'mountain',fourpeaks:'mountain',lavarivercave:'forest',madera:'forest',santan:'desert',boyce:'desert',catalina:'desert',boynton:'canyon',brightangel:'canyon',southkaibab:'canyon',antelope:'canyon',thewave:'canyon'};
 const LM_ICON={mountain:'mountain',eye:'mountain',flame:'mountain',palm:'water',tree:'forest',cloud:'forest'};
 const LM_BASE='<path d="M3 33v2.6a12 3.6 0 0 0 24 0V33Z" fill="#5a3a26"/><ellipse class="rim" cx="15" cy="33" rx="12" ry="3.6" fill="#d6a06a"/>';
 const LM={
@@ -2103,9 +2212,47 @@ const spots=[
  {id:'thumbbutte',name:'Thumb Butte',area:'Prescott',lat:34.5430,lng:-112.5190,kind:'ridge',seed:12,icon:'tree',tags:['Nature'],desc:'A pine-forest loop trail around Prescott’s landmark rock knob.'},
  // Western Arizona
  {id:'havasu',name:'London Bridge',area:'Lake Havasu City',lat:34.4717,lng:-114.3473,kind:'lakecity',seed:12,icon:'palm',tags:['Chill','Sunset'],desc:'The original London Bridge, rebuilt over a channel of Lake Havasu.'},
+ // Trails, lakes and swimming holes (added Dec 2026). Locations: Wikipedia, USFS, NPS and trail-guide waypoints; see PR notes.
+ {id:'bartlett',name:'Bartlett Lake',area:'Tonto National Forest, near Carefree',lat:33.8256,lng:-111.6256,kind:'lake',seed:21,icon:'palm',what:'Lake',tags:['Chill','Nature'],desc:'A Verde River reservoir 17 miles northeast of Carefree, with room to swim, picnic and camp. Parking needs a Tonto Pass.'},
+ {id:'apachelake',name:'Apache Lake',area:'Apache Trail, Tonto National Forest',lat:33.5786,lng:-111.2633,kind:'lake',seed:22,icon:'palm',what:'Lake',tags:['Secluded','Nature'],desc:'A long canyon lake 16 miles past Tortilla Flat on the Apache Trail, with a marina, a store and a lodge.'},
+ {id:'roosevelt',name:'Roosevelt Lake',area:'Tonto Basin',lat:33.6717,lng:-111.1611,kind:'lake',seed:23,icon:'palm',what:'Lake',tags:['Nature','Sunset'],desc:'Arizona’s big central reservoir, about 80 miles northeast of Phoenix along SR 188. The Arizona Trail crosses its bridge.'},
+ {id:'goldwater',name:'Goldwater Lake',area:'Prescott',lat:34.4982,lng:-112.4500,kind:'lake',seed:24,icon:'palm',what:'Lake',tags:['Chill','Nature'],desc:'A small city lake just south of Prescott at almost 6,000 feet, with picnic areas, fishing, boating and hiking.'},
+ {id:'lynx',name:'Lynx Lake',area:'Prescott National Forest',lat:34.5153,lng:-112.3839,kind:'lake',seed:25,icon:'palm',what:'Lake',tags:['Chill','Nature'],desc:'A forest lake 5 miles east of Prescott in the Bradshaw Mountains, open all year for fishing, with campgrounds nearby.'},
+ {id:'woodscanyon',name:'Woods Canyon Lake',area:'Mogollon Rim',lat:34.3358,lng:-110.9439,kind:'lake',seed:26,icon:'palm',what:'Lake',tags:['Nature','Secluded'],desc:'A 55-acre lake at 7,500 feet on the Mogollon Rim, stocked with trout from spring to fall. Snow can close the road from December to April.'},
+ {id:'lakemary',name:'Lake Mary',area:'Southeast of Flagstaff',lat:35.0728,lng:-111.5242,kind:'lake',seed:27,icon:'palm',what:'Lake',tags:['Nature','Chill'],desc:'Two lakes on Walnut Creek just outside Flagstaff. Upper Lake Mary is the one for boating and fishing; Lower Lake Mary often dries up.'},
+ {id:'biglake',name:'Big Lake',area:'White Mountains',lat:33.8847,lng:-109.4152,kind:'lake',seed:28,icon:'palm',what:'Lake',tags:['Secluded','Nature'],desc:'A 9,000-foot lake at the foot of Mount Baldy, with five campgrounds and a marina. Snow closes access from about December to early April.'},
+ {id:'patagonia',name:'Patagonia Lake',area:'Patagonia Lake State Park',lat:31.4882,lng:-110.8537,kind:'lake',seed:29,icon:'palm',what:'Lake',tags:['Chill','Nature'],desc:'A 2.5-mile-long lake in the hills south of Patagonia, with boat rentals, camping and birding along Sonoita Creek.'},
+ {id:'alamo',name:'Alamo Lake',area:'Alamo Lake State Park',lat:34.2322,lng:-113.6028,kind:'lake',seed:30,icon:'palm',what:'Lake',tags:['Secluded','Nature'],desc:'A remote reservoir 38 miles north of Wenden, known for fishing and quiet camping.'},
+ {id:'cattail',name:'Cattail Cove',area:'Lake Havasu',lat:34.3551,lng:-114.1659,kind:'lake',seed:31,icon:'palm',what:'Lake',tags:['Chill','Sunset'],desc:'A state park cove on Lake Havasu, about 19 miles south of Lake Havasu City on SR 95.'},
+ {id:'buckskin',name:'Buckskin Mountain',area:'Parker',lat:34.2543,lng:-114.1609,kind:'lake',seed:32,icon:'palm',what:'River',tags:['Chill','Sunset'],desc:'A state park on the Colorado River near Parker, with shoreline camping and time on the water.'},
+ {id:'deadhorse',name:'Dead Horse Ranch',area:'Cottonwood',lat:34.7531,lng:-112.0221,kind:'lake',seed:33,icon:'palm',what:'River',tags:['Nature','Chill'],desc:'A green stretch of the Verde River in Cottonwood, with 10 miles of trails and a big campground.'},
+ {id:'fossil',name:'Fossil Springs',area:'Fossil Creek, near Strawberry',lat:34.4353,lng:-111.5086,kind:'lake',seed:34,icon:'palm',what:'Swimming hole',tags:['Nature','Secluded'],desc:'The springs at the head of Fossil Creek, a favorite for wading and swimming. From April 1 to October 1, parking needs a permit from Recreation.gov.'},
+ {id:'havasufalls',name:'Havasu Falls',area:'Havasupai, Grand Canyon',lat:36.2553,lng:-112.6981,kind:'lake',seed:35,icon:'palm',what:'Waterfall',tags:['Secluded','Nature'],desc:'A 90 to 100 foot waterfall into blue-green pools on Havasupai land. Reservations are required, and it’s a 10-mile hike in from Hualapai Hilltop.'},
+ {id:'tonto',name:'Tonto Natural Bridge',area:'North of Payson',lat:34.3348,lng:-111.4211,kind:'lake',seed:36,icon:'palm',what:'Swimming hole',tags:['Nature'],desc:'A 183-foot-high travertine bridge over Pine Creek, 10 miles north of Payson. Short trails lead down to the creek and a waterfall cave.'},
+ {id:'grasshopper',name:'Grasshopper Point',area:'Oak Creek Canyon, Sedona',lat:34.8874,lng:-111.7316,kind:'lake',seed:37,icon:'palm',what:'Swimming hole',tags:['Chill','Nature'],desc:'A shaded swimming hole under a cliff on Oak Creek, two miles north of Sedona. It’s a fee site.'},
+ {id:'redrockcrossing',name:'Red Rock Crossing',area:'Crescent Moon Ranch, Sedona',lat:34.8261,lng:-111.8074,kind:'lake',seed:38,icon:'palm',what:'Creek',tags:['Sunset','Nature'],desc:'Cathedral Rock reflected in Oak Creek, one of the most photographed views in the Southwest. The day-use area closes at dusk.'},
+ {id:'bellcrack',name:'Wet Beaver Creek',area:'Bell Trail, Rimrock',lat:34.6739,lng:-111.7139,kind:'lake',seed:39,icon:'palm',what:'Swimming hole',tags:['Nature','Secluded'],desc:'The Bell Trail follows Wet Beaver Creek between red sandstone cliffs, and its swimming holes are a summer favorite.'},
+ {id:'humphreys',name:'Humphreys Peak',area:'Arizona Snowbowl, Flagstaff',lat:35.3312,lng:-111.7117,kind:'ridge',seed:41,icon:'tree',what:'Trail',tags:['Nature','Secluded'],desc:'The trail to Arizona’s highest point, 12,637 feet. About 5 miles one way with 3,400 feet of climbing. Watch for lightning in monsoon season.'},
+ {id:'kendrick',name:'Kendrick Peak',area:'Coconino National Forest',lat:35.4081,lng:-111.8508,kind:'ridge',seed:42,icon:'tree',what:'Trail',tags:['Nature','Secluded'],desc:'A 10,425-foot peak northwest of Flagstaff with a fire lookout on top, reached by the Kendrick Mountain, Pumpkin or Bull Basin trails.'},
+ {id:'elden',name:'Mount Elden',area:'Flagstaff',lat:35.2410,lng:-111.5976,kind:'ridge',seed:43,icon:'tree',what:'Trail',tags:['Nature','Sunset'],desc:'A 9,301-foot lava dome on the edge of Flagstaff, wrapped in a network of forest trails.'},
+ {id:'lavarivercave',name:'Lava River Cave',area:'Coconino National Forest',lat:35.3428,lng:-111.8381,kind:'stars',seed:44,icon:'cloud',what:'Cave',tags:['Secluded','Nature'],desc:'A mile-long lava tube that stays 35 to 45°F all year. Bring a jacket and your own lights. Forest roads close in winter.'},
+ {id:'soldierpass',name:'Soldier Pass Trail',area:'West Sedona',lat:34.8843,lng:-111.7838,kind:'buttes',seed:45,icon:'mountain',what:'Trail',tags:['Nature','Sunset'],desc:'About 4.5 miles round trip past Devil’s Kitchen sinkhole and the Seven Sacred Pools. The trailhead has 14 spaces and is open 8 a.m. to 6 p.m.'},
+ {id:'boynton',name:'Boynton Canyon',area:'West Sedona',lat:34.9078,lng:-111.8491,kind:'buttes',seed:46,icon:'mountain',what:'Trail',tags:['Nature','Secluded'],desc:'A 6-mile out-and-back into a red rock box canyon, with about 900 feet of climbing. Parking needs a Red Rock Pass.'},
+ {id:'courthouse',name:'Courthouse Butte Loop',area:'Village of Oak Creek',lat:34.8028,lng:-111.7546,kind:'buttes',seed:47,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'A 4.5-mile loop around the 5,454-foot butte beside Bell Rock, starting at the North Bell Rock Trailhead.'},
+ {id:'weavers',name:'Weavers Needle',area:'Superstition Mountains',lat:33.4331,lng:-111.3704,kind:'ridge',seed:48,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'The Superstitions’ famous 4,555-foot spire. The Peralta Trail climbs to Fremont Saddle for the classic face-on view.'},
+ {id:'fourpeaks',name:'Four Peaks',area:'Tonto National Forest',lat:33.6844,lng:-111.3257,kind:'ridge',seed:49,icon:'mountain',what:'Trail',tags:['Secluded','Nature'],desc:'The four-summit skyline east of Phoenix, often snow-capped in winter. Browns Peak, 7,659 feet, is the top of Maricopa County, reached by an exposed scramble.'},
+ {id:'santan',name:'San Tan Mountain',area:'San Tan Valley',lat:33.1678,lng:-111.6356,kind:'saguaro',seed:50,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'Over 10,000 acres of Sonoran Desert southeast of Phoenix, with nine trails, including the 6.4-mile San Tan Trail and the Goldmine Trail to the high point.'},
+ {id:'boyce',name:'Boyce Thompson Arboretum',area:'Superior',lat:33.2792,lng:-111.1583,kind:'saguaro',seed:51,icon:'tree',what:'Trail',tags:['Nature','Chill'],desc:'A 392-acre desert garden under Picketpost Mountain, 3 miles west of Superior, with a 1.5-mile main loop.'},
+ {id:'catalina',name:'Catalina State Park',area:'Oro Valley, Tucson',lat:32.4168,lng:-110.9376,kind:'saguaro',seed:52,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'Desert foothills at the base of the Santa Catalina Mountains, with the Romero Canyon, Canyon Loop and Sutherland trails.'},
+ {id:'madera',name:'Madera Canyon',area:'Santa Rita Mountains',lat:31.7258,lng:-110.8803,kind:'ridge',seed:53,icon:'tree',what:'Trail',tags:['Nature','Secluded'],desc:'A cool canyon 25 miles southeast of Tucson, with trails up 9,456-foot Mount Wrightson and over 250 kinds of birds, including 15 hummingbirds.'},
+ {id:'brightangel',name:'Bright Angel Trail',area:'Grand Canyon Village',lat:36.0573,lng:-112.1436,kind:'buttes',seed:54,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'The Grand Canyon’s best-known trail, starting just west of Bright Angel Lodge. Water at the 1.5 and 3 mile rest houses is off from about October to April.'},
+ {id:'southkaibab',name:'South Kaibab Trail',area:'Yaki Point, Grand Canyon',lat:36.0531,lng:-112.0840,kind:'buttes',seed:55,icon:'mountain',what:'Trail',tags:['Sunset','Nature'],desc:'Ooh Aah Point is 0.9 miles down, the first big view. There’s no water on the trail and no parking at the trailhead, so take the free shuttle.'},
+ {id:'antelope',name:'Antelope Canyon',area:'Page, Navajo Nation',lat:36.8620,lng:-111.3743,kind:'buttes',seed:56,icon:'mountain',what:'Slot canyon',tags:['Nature'],desc:'Narrow, light-filled slot canyons on Navajo land near Page. Visits are by guided tour only, because flash floods can arrive fast.'},
+ {id:'thewave',name:'The Wave',area:'Coyote Buttes, Vermilion Cliffs',lat:36.9961,lng:-112.0061,kind:'buttes',seed:57,icon:'mountain',what:'Trail',tags:['Secluded','Nature'],desc:'Swirling sandstone near the Utah line. It takes a BLM lottery permit, then about 6 miles round trip with no marked trail.'},
 ];
 const PHOTOS={golden:'assets/pine.jpg',lockett:'assets/cloud.jpg',christopher:'assets/forest.jpg',powell:'assets/coast.jpg'};
-const REACH={dobbins:.5,hole:.3,camel:.9,piestewa:.8,northmtn:.6,townlake:.9,encanto:.3,hance:.25,pinnacle:.6,gateway:.8,usery:1,dutchman:1,saguarolake:1.5,canyonlake:1.2,pleasant:2.5,estrella:2,whitetank:2.5,spurcross:1.2,fountain:.4,gates:.4,windy:.3,sabino:1,amountain:.3,picacho:1,airportmesa:.4,cathedral:.6,bellrock:.4,devilsbridge:.4,sliderock:.4,lockett:.5,mather:.5,desertview:.4,horseshoe:.4,powell:2,golden:.6,christopher:.8,watson:.8,thumbbutte:.6,havasu:.4};
+try{document.getElementById('gate').style.setProperty('--gart','url("'+scene('ridge',5)+'")')}catch(e){}
+const REACH={roosevelt:3,apachelake:2.5,bartlett:2,biglake:1,alamo:2.5,patagonia:1.2,cattail:0.8,buckskin:0.8,lakemary:1.5,fourpeaks:1.5,weavers:1.2,humphreys:0.6,kendrick:1,elden:1,madera:1.2,catalina:1,santan:1.5,boyce:0.5,deadhorse:0.8,thewave:0.6,antelope:0.5,dobbins:.5,hole:.3,camel:.9,piestewa:.8,northmtn:.6,townlake:.9,encanto:.3,hance:.25,pinnacle:.6,gateway:.8,usery:1,dutchman:1,saguarolake:1.5,canyonlake:1.2,pleasant:2.5,estrella:2,whitetank:2.5,spurcross:1.2,fountain:.4,gates:.4,windy:.3,sabino:1,amountain:.3,picacho:1,airportmesa:.4,cathedral:.6,bellrock:.4,devilsbridge:.4,sliderock:.4,lockett:.5,mather:.5,desertview:.4,horseshoe:.4,powell:2,golden:.6,christopher:.8,watson:.8,thumbbutte:.6,havasu:.4};
 spots.forEach(s=>{s.rating=null;s.count=0;s.type='place';s.reach=REACH[s.id]||.5});
 /* free photos from Unsplash (Unsplash License: free to use, credit shown anyway) */
 const WEBPHOTOS={
@@ -2182,7 +2329,7 @@ function renderFeature(){const s=byId('golden');$('.feature .ph').style.backgrou
 function renderRotation(){$('#rotation').innerHTML=rotationIds.map(id=>{const s=byId(id);return `<button class="scard" data-spot="${s.id}" aria-label="${esc(s.name)}"><img src="${s.img}" alt="">${s.mine?'<span class="rise">Your spot</span>':''}<span class="meta"><b>${esc(s.name)}</b><span class="row"><span>${esc(s.area)}</span><em>${fmt(s.dist)}</em></span></span></button>`}).join('')}
 function ncard(s){return `<button class="ncard" data-spot="${s.id}"><span class="nimg"><img src="${s.img}" alt=""><span class="away">${fmt(s.dist)} away</span></span>
   <span class="nbody"><b>${esc(s.name)}</b><span class="narea"><svg width="10" height="11"><use href="#i-pin"/></svg>${esc(s.area)}</span><span class="ntags">${s.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</span></span></button>`}
-function lcard(s){const k=kindOf(s);return `<button class="lcard" data-spot="${s.id}"><img src="${s.img}" alt=""><div><b>${esc(s.name)}</b><div class="loc">${esc(s.area||'')}</div><div class="r">${isFind(s)?'<span class="k">Spot</span>':k?`<span class="k">${m2ico('c_'+k,14)}${M2ONE[k]}</span>`:''}<span>${fmt(s.dist)} away</span></div></div></button>`}
+function lcard(s){const k=kindOf(s);return `<button class="lcard" data-spot="${s.id}"><img src="${s.img}" alt=""><div><b>${esc(s.name)}</b><div class="loc">${esc(s.area||'')}</div><div class="r">${isFind(s)?'<span class="k">Spot</span>':k?`<span class="k">${m2ico('c_'+k,14)}${(s.what||M2ONE[k])}</span>`:''}<span>${fmt(s.dist)} away</span></div></div></button>`}
 const visible=s=>!isFind(s)||s.mine||s.privacy==='public'||!!s.circle;
 const sorted=()=>spots.filter(visible).sort((a,b)=>a.dist-b.dist);
 function renderAll(){$('#alllist').innerHTML=sorted().filter(x=>!isFind(x)).map(lcard).join('')}
@@ -2193,7 +2340,7 @@ function renderRadius(){$('#radius').innerHTML=RADII.map(r=>`<button class="${r=
 function renderStash(){const list=[...saved].map(byId);
   {const pc=list.filter(x=>!isFind(x)).length,fc=list.length-pc,parts=[];if(pc)parts.push(pc+' place'+(pc===1?'':'s'));if(fc)parts.push(fc+' spot'+(fc===1?'':'s'));$('#stashsub').textContent=parts.length?parts.join(' and ')+' saved':''}
   $('#stashlist').innerHTML=list.length?`<div class="list">${list.map(lcard).join('')}</div>`:
-   `<div class="empty"><div class="leafbig">${leafSvg(46,32)}</div>Your stash is empty.<br>Tap <b style="color:var(--cream)">Save to Stash</b> on any place or spot to keep it here.<div style="margin-top:16px"><button class="btn" data-go="map">Explore the map</button></div></div>`}
+   `<div class="hpempty"><span class="hpei"><svg width="24" height="24"><use href="#i-bookmark"/></svg></span><b>Nothing saved yet</b><p>Tap Save on any place or spot and it waits here for your next trip.</p><button class="btn solid" data-go="map">Explore the map</button></div>`}
 function renderSpot(id){m3Spot(id)}
 function renderCircle(){c9Render();
   $('#members').innerHTML=members.map(m=>`<div><span class="ini">${m[0]}</span>${m[1]}</div>`).join('');$('#members').hidden=!members.length;
@@ -2635,7 +2782,7 @@ function m4Card(id){const s=byId(id),k=kindOf(s),find=isFind(s),facts=[];
   return `<article class="m2card" data-card="${id}" aria-labelledby="m2t-${id}">
     ${m10Mosaic(s)}
     <header class="m4head">
-      <div class="m4ttl"><h2 id="m2t-${id}">${esc(s.name)}</h2><p class="m2where">${find?'<span class="m2kind">Spot</span>':k?`<span class="m2kind">${M2ONE[k]}</span>`:''}${s.area?`<span>${esc(s.area.split(',')[0])}</span>`:''}</p></div>
+      <div class="m4ttl"><h2 id="m2t-${id}">${esc(s.name)}</h2><p class="m2where">${find?'<span class="m2kind">Spot</span>':k?`<span class="m2kind">${(s.what||M2ONE[k])}</span>`:''}${s.area?`<span>${esc(s.area.split(',')[0])}</span>`:''}</p></div>
       <button type="button" class="m2x" data-act="closesheet" aria-label="Close">${m2ico('x',18)}</button>
     </header>
     <div class="m4panel">
@@ -2643,7 +2790,7 @@ function m4Card(id){const s=byId(id),k=kindOf(s),find=isFind(s),facts=[];
       <ul class="m2facts">${facts.join('')}</ul>
     </div>
     <div class="m2rec" data-for="${id}">${m2Rec(s)}</div>
-    <div class="m2acts"><button type="button" class="m2btn pri" data-spot="${id}">Open ${noun(s)}</button><a class="m2btn m4dir" href="${m2Dir(s)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">${m2ico('dir',20)}</a></div>
+    <div class="m2acts"><button type="button" class="m2btn pri" data-spot="${id}">View ${noun(s)}</button><a class="m2btn m4dir" href="${m2Dir(s)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">${m2ico('dir',20)}</a></div>
   </article>`}
 function m4Deck(id){const s=byId(id),pool=spots.filter(visible).filter(x=>m2Cat==='all'||kindOf(x)===m2Cat||x.id===id);
   const near=pool.map(x=>[x,miles([s.lat,s.lng],[x.lat,x.lng])]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(a=>a[0]);
@@ -2707,13 +2854,13 @@ function m3Spot(id){const s=byId(id),isSaved=saved.has(id),find=isFind(s),k=kind
   if(s.circle&&!s.mine&&s.by)tags.push(`<span class="mine-tag"><svg width="12" height="12"><use href="#i-user"/></svg>${esc(s.by)}</span>`);
   const here=find?'':(()=>{const f=findsOf(id).filter(visible);return `<h3 class="m2h">Spots here</h3>`+(f.length?`<div class="fgrid">${f.map(x=>`<button class="ftile" data-spot="${x.id}"><img src="${x.img}" alt=""><b>${esc(x.name)}</b>${x.photos.length>1?`<i>${x.photos.length} photos</i>`:''}</button>`).join('')}</div>`
     :`<div class="empty">No spots shared here yet. Explore ${esc(s.name)}, find a boulder, ledge or view you love, and snap it with the camera.</div>`)})();
-  $('#s-spot').innerHTML=`<div class="dhero"><img src="${s.img}" alt="${esc(s.name)}" data-act="zoomimg" data-id="${id}" role="button" tabindex="0" aria-label="View bigger photo">${s.credit?`<a class="credit" href="${s.credit.page}" target="_blank" rel="noopener">${esc(credTxt(s.credit))}</a>`:''}
+  $('#s-spot').innerHTML=`<div class="dhero"><img src="${s.img}" alt="${esc(s.name)}" data-act="zoomimg" data-id="${id}" role="button" tabindex="0" aria-label="View bigger photo">${s.credit?`<a class="credit" href="${s.credit.page}" target="_blank" rel="noopener">${esc(credTxt(s.credit))}</a>`:!find&&s.img===s.fallback?`<span class="credit">Illustration. No photos here yet</span>`:''}
    <button class="iconbtn" data-act="back" aria-label="Back"><svg width="16" height="16"><use href="#i-back"/></svg></button>
    <button class="iconbtn save-top" data-save="${id}" aria-label="${isSaved?'Remove from Stash':'Save to Stash'}"><svg width="15" height="15"><use href="#i-bookmark${isSaved?'-f':''}"/></svg></button></div>
   <div class="dbody">
    ${tags.length?`<div>${tags.join('')}</div>`:''}
    <h2>${esc(s.name)}</h2>
-   <p class="m2where">${find?'<span class="m2kind">Spot</span>':k?`<span class="m2kind">${m2ico('c_'+k,15)}${M2ONE[k]}</span>`:''}<span>${esc(par?'on '+par.name:(s.area||''))}</span></p>
+   <p class="m2where">${find?'<span class="m2kind">Spot</span>':k?`<span class="m2kind">${m2ico('c_'+k,15)}${(s.what||M2ONE[k])}</span>`:''}<span>${esc(par?'on '+par.name:(s.area||''))}</span></p>
    <ul class="m2facts">${facts.join('')}</ul>
    ${s.desc?`<p class="desc">${esc(s.desc)}${s.more?' '+esc(s.more):''}</p>`:''}
    ${s.tags&&s.tags.length?`<div class="chips">${s.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}
@@ -2741,7 +2888,7 @@ let m5Open=false;
 function m5List(){return sorted().filter(s=>s.dist<=radius&&(m2Cat==='all'||kindOf(s)===m2Cat))}
 function m5Row(s){const k=kindOf(s),find=isFind(s),par=find&&s.place?byId(s.place):null;
   const where=par?'on '+par.name:(s.area||'').split(',')[0];
-  return `<button type="button" class="m5row" data-m5="${s.id}"><img src="${s.img}" alt="" loading="lazy"><span class="m5t"><b>${esc(s.name)}</b><span><em>${find?'Spot':k?M2ONE[k]:''}</em>${where?`<span>${esc(where)}</span>`:''}</span></span><span class="m5d">${fmt(s.dist)}</span></button>`}
+  return `<button type="button" class="m5row" data-m5="${s.id}"><img src="${s.img}" alt="" loading="lazy"><span class="m5t"><b>${esc(s.name)}</b><span><em>${find?'Spot':k?(s.what||M2ONE[k]):''}</em>${where?`<span>${esc(where)}</span>`:''}</span></span><span class="m5d">${fmt(s.dist)}</span></button>`}
 function renderNear(){const list=m5List(),c=$('#nearcount'),l=$('#nearlist');if(!c||!l)return;
   const pc=list.filter(x=>!isFind(x)).length,fc=list.length-pc,parts=[];
   if(pc)parts.push(pc+' place'+(pc===1?'':'s'));if(fc)parts.push(fc+' spot'+(fc===1?'':'s'));
